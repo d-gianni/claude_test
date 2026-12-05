@@ -1,6 +1,6 @@
 # Radar do Comércio Brasileiro 🇧🇷
 
-Site de uma página sobre as **exportações, importações e a balança comercial do Brasil**, com gráficos interativos feitos a partir de dados oficiais do MDIC/Secex (Comex Stat) e do Banco Central do Brasil.
+Site de uma página, em formato **scrollytelling**, sobre as **exportações, importações e a balança comercial do Brasil**. Enquanto o leitor rola a página, o texto avança e o gráfico ao lado muda para acompanhar a história. Todos os dados vêm de fontes oficiais: MDIC/Secex (Comex Stat) e Banco Central do Brasil.
 
 Este é o meu primeiro repositório no GitHub, criado para aprender como a plataforma funciona: repositórios, branches, pull requests e GitHub Pages.
 
@@ -8,22 +8,30 @@ Este é o meu primeiro repositório no GitHub, criado para aprender como a plata
 
 ---
 
-## O que o site mostra
+## A história, capítulo por capítulo
 
-| Seção | Gráfico interativo |
+| Capítulo | O que o gráfico mostra enquanto você rola |
 | --- | --- |
-| **Panorama** | Números de 2025 e do acumulado de 2026 |
-| **Histórico** | Exportações, importações, saldo e corrente de comércio de 2015 a 2025 |
-| | Composição das exportações por setor (ISIC), em US$ ou em % do total |
-| | Comparação mês a mês entre 2025 e 2026, com saldo acumulado |
-| **Preço × volume** | Volume embarcado e valor unitário (US$/t) de petróleo, minério de ferro, soja e café |
-| | Decomposição da variação de 2025 em efeito preço e efeito volume |
-| | Os 15 principais produtos exportados (SH4) em 2025 e 2024 |
-| **Parceiros** | Fluxos, saldo bilateral e variação das exportações por país |
-| **Importações** | Importações por grande categoria econômica (CGCE) |
-| **Método** | Diferença entre o saldo do MDIC (IMTS) e o do Banco Central (BPM6), mais notas de verificação |
+| **1. Uma década de superávits** | Exportações → importações → saldo (recorde de 2023) → corrente de comércio, de 2015 a 2025 |
+| **2. O que o Brasil vende** | Setores (ISIC) em US$ e em % → 15 principais produtos (SH4) → concentração nos cinco primeiros |
+| **3. Preço × volume** | Volume e valor unitário de petróleo, minério de ferro, soja e café → decomposição de 2025 |
+| **4. Parceiros e tarifas** | Fluxos por país → China e EUA em destaque → saldo bilateral → efeito das tarifas americanas |
+| **5. O que o Brasil compra** | Importações por categoria econômica (CGCE) em 2025 e 2024 → variação |
+| **6. 2026** | Exportações mensais de 2025 e 2026 → saldo acumulado no ano |
+| **Método e fontes** | Diferença entre o saldo do MDIC (IMTS) e o do Banco Central (BPM6), notas de verificação e fontes |
 
-O público-alvo são estudantes de economia de nível intermediário a avançado.
+O público-alvo são estudantes de economia de nível intermediário a avançado. Passe o mouse (ou toque) nos gráficos para ver os valores exatos.
+
+### Como funciona o scrollytelling
+
+Cada capítulo é uma `<section class="scrolly">` com duas partes:
+
+- **`.graphic`**: o gráfico, que fica fixo na tela (`position: sticky`);
+- **`.steps`**: os blocos de texto, que rolam ao lado do gráfico.
+
+Um `IntersectionObserver` em JavaScript percebe quando um bloco de texto chega ao meio da tela e chama o passo correspondente no objeto `CHAPTERS`. Cada passo devolve o título e a configuração do gráfico. No celular, o gráfico fica fixo no topo e o texto passa por cima.
+
+Para adicionar um passo novo: crie um `<div class="step">` no HTML do capítulo e acrescente, na mesma posição, uma função na lista do capítulo dentro de `CHAPTERS`.
 
 ## Estrutura do repositório
 
@@ -76,7 +84,7 @@ Os dados ficam no começo do bloco `<script>` do `index.html`, em constantes com
 1. Abra o [Comex Stat → Dados Gerais](https://comexstat.mdic.gov.br/pt/geral).
 2. Escolha o período, o fluxo (exportação ou importação) e o detalhamento (país, SH4, ISIC etc.).
 3. Converta os valores para **US$ bilhões** e substitua os números na constante correspondente.
-4. Atualize também os textos que citam números (cartões do Panorama e caixas 💡) e a data de consulta.
+4. Atualize também os textos dos passos que citam números, os cartões da abertura e a data de consulta.
 5. Faça um commit em uma nova branch e abra um pull request.
 
 ## Licença e uso
